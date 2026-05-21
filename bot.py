@@ -2,6 +2,8 @@ import discord
 from discord.ext import commands
 import asyncio
 
+active_timers = []
+
 intents = discord.Intents.default()
 intents.message_content = True
 
@@ -14,6 +16,7 @@ async def on_ready():
 
 @bot.command(name="timer")
 async def timer(ctx, czas: str, powtorz: str = "1", *, nazwa: str = "Timer"):
+    active_timers.append(nazwa)
     try:
         # Zamiana czasu (5m, 2h, 30s itp.)
         if czas.endswith('m'):
@@ -58,6 +61,27 @@ async def timer(ctx, czas: str, powtorz: str = "1", *, nazwa: str = "Timer"):
 
     except:
         await ctx.send("**Poprawna składnia:**\n`!timer 5m 3 Metin Orichalcon` ← powtórzy 3 razy co 5 minut\n`!timer 2h 1 Boss` ← jeden raz")
+
+@bot.command()
+async def list(ctx):
+    if not active_timers:
+        await ctx.send("Brak timerów")
+    else:
+        await ctx.send("\n".join(active_timers))
+
+@bot.command()
+async def stop(ctx, *, nazwa: str = None):
+    global active_timers
+
+    if nazwa is None:
+        active_timers.clear()
+        await ctx.send("Usunięto wszystkie timery")
+    else:
+        if nazwa in active_timers:
+            active_timers.remove(nazwa)
+            await ctx.send(f"Usunięto {nazwa}")
+        else:
+            await ctx.send("Nie ma takiego timera")
 
 import os
 bot.run(os.getenv("TOKEN"))

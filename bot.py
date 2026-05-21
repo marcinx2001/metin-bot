@@ -59,4 +59,5 @@ async def timer(ctx, czas: str, powtorz: str = "1", *, nazwa: str = "Timer"):
     except:
         await ctx.send("**Poprawna składnia:**\n`!timer 5m 3 Metin Orichalcon` ← powtórzy 3 razy co 5 minut\n`!timer 2h 1 Boss` ← jeden raz")
 
-bot.run("MTUwNjgyNTk3MTAyNDY2MjYyOA.G4YEiC.OluMGahapM69Q_KkxurtfdeJTa0rDu6JXnEIdU")
+import os
+bot.run(os.getenv("TOKEN"))
